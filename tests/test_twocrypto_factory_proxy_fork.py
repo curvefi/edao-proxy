@@ -20,8 +20,8 @@ def test_mainnet_fork_edao_cannot_then_can_after_proxy_takeover():
     api_key = os.environ.get("ETHERSCAN_API_KEY")
     assert api_key, "ETHERSCAN_API_KEY is required for fork test"
 
-    # Fork mainnet. We allow forking even if previous tests dirtied the env.
-    with boa.fork(_rpc_url(), allow_dirty=True):
+    # Rehearse the original handover while the DAO still owns the factory.
+    with boa.fork(_rpc_url(), block_identifier=24_350_000, allow_dirty=True):
         # Ensure impersonated addresses have balance for tx execution.
         boa.env.set_balance(DAO, 10**20)
         boa.env.set_balance(EDAO, 10**20)
